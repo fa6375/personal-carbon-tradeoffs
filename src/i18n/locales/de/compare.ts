@@ -211,6 +211,12 @@ export const compare: MessageShape<typeof en> = {
       howCalculated: 'So wurde berechnet',
       tryScenario: 'Anderes Szenario ausprobieren',
       seeRecommendation: 'Empfehlung ansehen',
+      matchExplainTitle: 'Was „% Übereinstimmung“ bedeutet',
+      matchExplain:
+        'Sie zeigt, wie gut jede Option zu den von Ihnen gesetzten Prioritäten passt, verglichen mit den anderen Optionen hier. 100 % ist die beste Übereinstimmung dieser Optionen für Sie – keine Qualitäts- oder Sicherheitsbewertung.',
+      matchPriorities: 'Auf Grundlage Ihrer Prioritäten: {list}.',
+      changePriorities: 'Prioritäten ändern',
+      howMatch: 'So wird die Übereinstimmung berechnet',
     },
     breakdown: {
       method: 'Methode',

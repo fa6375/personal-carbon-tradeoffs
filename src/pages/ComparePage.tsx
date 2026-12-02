@@ -349,6 +349,7 @@ export function ComparePage() {
             onBreakdown={() => go({ name: 'breakdown' })}
             onRecommendation={() => go({ name: 'recommendation' })}
             onScenario={() => go({ name: 'scenario' })}
+            onPriorities={() => go({ name: 'priorities' })}
           />
         )
       case 'breakdown':

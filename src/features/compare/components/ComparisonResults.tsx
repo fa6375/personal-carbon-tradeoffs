@@ -1,7 +1,7 @@
 import { Button } from '../../../components/Button'
 import { useI18n } from '../../../i18n'
 import { RichText } from '../../../i18n/RichText'
-import { CRITERIA } from '../criteria'
+import { CRITERIA, priorityLabel } from '../criteria'
 import {
   formatDuration,
   formatDurationDifference,
@@ -15,6 +15,7 @@ import {
 import { findOption, isBestOn, rankOptions } from '../calculate'
 import { getTransportOption } from '../transportOptions'
 import type { ComparisonResult, Criterion, OptionResult } from '../types'
+import { Icon } from '../../../components/Icon'
 import { Badge, EstimateNotice, ModeName, Panel } from './CompareUi'
 
 interface ComparisonResultsProps {
@@ -22,6 +23,8 @@ interface ComparisonResultsProps {
   onRecommendation: () => void
   onBreakdown: () => void
   onScenario: () => void
+  /** Goes back to the priorities step (UX-03). */
+  onPriorities: () => void
 }
 
 const VALUE: Record<Criterion, (option: OptionResult) => number> = {
@@ -43,7 +46,7 @@ const FORMAT_DIFFERENCE: Record<Criterion, (value: number) => string> = {
 }
 
 /** Screen 5 — Comparison results. */
-export function ComparisonResults({ result, onRecommendation, onBreakdown, onScenario }: ComparisonResultsProps) {
+export function ComparisonResults({ result, onRecommendation, onBreakdown, onScenario, onPriorities }: ComparisonResultsProps) {
   const { t } = useI18n()
   const { journey } = result.input
   const ranked = rankOptions(result.options)
@@ -59,6 +62,34 @@ export function ComparisonResults({ result, onRecommendation, onBreakdown, onSce
           {t('compare.results.summary', { distance: journey.distanceKm, people: formatPeople(journey.passengers) })}
         </span>
       </p>
+
+      <section className="compare-match-explainer" aria-labelledby="compare-match-explainer-title">
+        <Icon name="info" size={18} />
+        <div>
+          <h3 id="compare-match-explainer-title" className="compare-match-explainer__title">
+            {t('compare.results.matchExplainTitle')}
+          </h3>
+          <p>{t('compare.results.matchExplain')}</p>
+          <p>
+            {t('compare.results.matchPriorities', {
+              list: CRITERIA.map((criterion) =>
+                t('compare.recommendation.priorityItem', {
+                  criterion: criterion.label,
+                  level: priorityLabel(result.input.priorities[criterion.id]),
+                }),
+              ).join(', '),
+            })}
+          </p>
+          <p className="compare-match-explainer__actions">
+            <button type="button" className="compare-link-button" onClick={onPriorities}>
+              {t('compare.results.changePriorities')}
+            </button>
+            <button type="button" className="compare-link-button" onClick={onBreakdown}>
+              {t('compare.results.howMatch')}
+            </button>
+          </p>
+        </div>
+      </section>
 
       <ul className="compare-cards" aria-label={t('compare.results.optionsLabel')}>
         {ranked.map((option) => {
