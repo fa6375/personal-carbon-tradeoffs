@@ -278,6 +278,12 @@ export const compare: MessageShape<typeof en> = {
       reset: 'Änderungen zurücksetzen',
       cancel: 'Abbrechen',
       use: 'Dieses Szenario übernehmen',
+      previewTitle: 'Nur Vorschau – noch nicht übernommen.',
+      previewText: 'Ihr Vergleich verwendet weiterhin {distance} km und {people}. Wählen Sie „{use}“, um diese Änderungen zu übernehmen.',
+      leaveTitle: 'Ihre Was-wäre-wenn-Änderungen sind nicht übernommen',
+      leaveText: 'Sie haben das Szenario geändert, aber nicht „{use}“ gewählt. Wenn Sie jetzt gehen, bleibt Ihr Vergleich bei {distance} km und {people}.',
+      leaveConfirm: 'Ohne Übernehmen verlassen',
+      keepEditing: 'Weiter bearbeiten',
     },
     save: {
       savedTitle: 'Vergleich gespeichert',

@@ -388,6 +388,20 @@
   color: var(--compare-warning-text);
 }
 
+/* UX-02: scenario changes are only a preview until they are applied */
+.compare-scenario__preview {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.compare-scenario__preview p {
+  margin: 0;
+}
+
+.compare-scenario__apply--pending {
+  box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--compare-warning-text, #8a5a00);
+}
+
 /* Loading */
 .compare-loading {
   display: flex;

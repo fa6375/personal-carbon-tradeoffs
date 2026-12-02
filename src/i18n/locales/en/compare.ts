@@ -275,6 +275,12 @@ export const compare = {
       reset: 'Reset changes',
       cancel: 'Cancel',
       use: 'Use this scenario',
+      previewTitle: 'Preview only – not applied yet.',
+      previewText: 'Your comparison still uses {distance} km and {people}. Choose “{use}” to apply these changes.',
+      leaveTitle: 'Your What if changes are not applied',
+      leaveText: 'You changed the scenario but did not choose “{use}”. If you leave now, your comparison keeps {distance} km and {people}.',
+      leaveConfirm: 'Leave without applying',
+      keepEditing: 'Keep editing',
     },
     save: {
       savedTitle: 'Comparison saved',

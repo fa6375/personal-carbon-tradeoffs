@@ -280,6 +280,12 @@ export const compare: MessageShape<typeof en> = {
       reset: 'Poništi promjene',
       cancel: 'Odustani',
       use: 'Koristi ovaj scenarij',
+      previewTitle: 'Samo pregled – još nije primijenjeno.',
+      previewText: 'Vaša usporedba još koristi {distance} km i {people}. Odaberite „{use}” da primijenite ove promjene.',
+      leaveTitle: 'Promjene u scenariju nisu primijenjene',
+      leaveText: 'Promijenili ste scenarij, ali niste odabrali „{use}”. Ako sada odete, usporedba ostaje na {distance} km i {people}.',
+      leaveConfirm: 'Odustani od promjena',
+      keepEditing: 'Nastavi uređivati',
     },
     save: {
       savedTitle: 'Usporedba je spremljena',
