@@ -153,6 +153,9 @@ export const common: MessageShape<typeof en> = {
   },
   routing: {
     title: 'Pronađi udaljenost na karti',
+    neededTitle: 'Ne znate udaljenost?',
+    neededText: 'Pronađite je iz mjesta koja ste upisali: {from} → {to}.',
+    neededTextMissing: 'Gore upišite polazište i odredište, a zatim ovdje pronađite udaljenost.',
     from: 'Od',
     to: 'Do',
     lookUp: 'Pronađi udaljenost',

@@ -13,6 +13,11 @@ interface RouteDistanceLookupProps {
   to?: string
   /** The route to suggest first, e.g. cycling for a bike trip. */
   preferred?: RouteProfile
+  /**
+   * The form still needs a distance (Compare, distance field empty): the look-up is
+   * then shown as the main way to get one instead of an optional extra (UX-01).
+   */
+  needed?: boolean
   onUse: (km: number, profile: RouteProfile) => void
 }
 
@@ -29,7 +34,7 @@ type State =
  * OpenStreetMap (Nominatim + OSRM). It never replaces manual entry: the user
  * chooses which distance to use, and can always type one instead.
  */
-export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: RouteDistanceLookupProps) {
+export function RouteDistanceLookup({ from, to, preferred = 'driving', needed = false, onUse }: RouteDistanceLookupProps) {
   const { t, format } = useI18n()
   const standalone = from === undefined || to === undefined
   const [ownFrom, setOwnFrom] = useState('')
@@ -39,6 +44,7 @@ export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: 
   const id = useId()
   const fromText = standalone ? ownFrom : from
   const toText = standalone ? ownTo : to
+  const emphasise = needed && !standalone
 
   async function lookUp() {
     if (state.status === 'loading') return
@@ -72,10 +78,27 @@ export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: 
   )
 
   return (
-    <div className="route-lookup" role="group" aria-labelledby={`${id}-title`}>
-      <p id={`${id}-title`} className="route-lookup__title">
-        {t('routing.title')} <span className="route-lookup__optional">{t('actions.optional')}</span>
-      </p>
+    <div
+      className={`route-lookup${emphasise ? ' route-lookup--needed' : ''}`}
+      role="group"
+      aria-labelledby={`${id}-title`}
+    >
+      {emphasise ? (
+        <>
+          <p id={`${id}-title`} className="route-lookup__title route-lookup__title--needed">
+            {t('routing.neededTitle')}
+          </p>
+          <p className="route-lookup__needed-text">
+            {fromText.trim() && toText.trim()
+              ? t('routing.neededText', { from: fromText.trim(), to: toText.trim() })
+              : t('routing.neededTextMissing')}
+          </p>
+        </>
+      ) : (
+        <p id={`${id}-title`} className="route-lookup__title">
+          {t('routing.title')} <span className="route-lookup__optional">{t('actions.optional')}</span>
+        </p>
+      )}
       {standalone && (
         <div className="route-lookup__fields">
           <label className="route-lookup__field">
@@ -89,7 +112,12 @@ export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: 
         </div>
       )}
       <div>
-        <Button variant="secondary" onClick={lookUp} disabled={state.status === 'loading'}>
+        <Button
+          variant={emphasise && state.status !== 'done' ? 'primary' : 'secondary'}
+          icon={emphasise && state.status !== 'done' ? 'search' : undefined}
+          onClick={lookUp}
+          disabled={state.status === 'loading'}
+        >
           {state.status === 'loading' ? t('routing.lookingUp') : t('routing.lookUp')}
         </Button>
       </div>
@@ -113,7 +141,7 @@ export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: 
               />
             </p>
             <ul className="route-lookup__list">
-              {profiles.map((profile) => {
+              {profiles.map((profile, index) => {
                 const distance = state.routes.distances[profile]
                 const km = distance ? format.number(distance.km) : ''
                 return (
@@ -128,7 +156,7 @@ export function RouteDistanceLookup({ from, to, preferred = 'driving', onUse }: 
                     </span>
                     {distance && (
                       <Button
-                        variant="secondary"
+                        variant={emphasise && index === 0 ? 'primary' : 'secondary'}
                         onClick={() => {
                           onUse(distance.km, profile)
                           setUsed(profile)

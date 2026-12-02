@@ -101,7 +101,12 @@ export function JourneyDetails({ initial, modes, onContinue, onBack }: JourneyDe
         inputMode="decimal"
         hint={t('compare.journey.distanceHint')}
         value={values.distanceKm}
-        error={errors.distanceKm && t(errors.distanceKm.key, errors.distanceKm.params)}
+        error={
+          errors.distanceKm &&
+          (errors.distanceKm.key === 'compare.validation.distanceRequired'
+            ? t('compare.validation.distanceRequiredLookup', { lookUp: t('routing.lookUp') })
+            : t(errors.distanceKm.key, errors.distanceKm.params))
+        }
         onChange={(value) => set('distanceKm', value)}
       />
 
@@ -115,6 +120,7 @@ export function JourneyDetails({ initial, modes, onContinue, onBack }: JourneyDe
               ? 'cycling'
               : 'walking'
         }
+        needed={!values.distanceKm.trim()}
         onUse={(km) => set('distanceKm', String(km))}
       />
 

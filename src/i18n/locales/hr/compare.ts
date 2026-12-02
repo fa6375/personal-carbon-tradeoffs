@@ -142,7 +142,7 @@ export const compare: MessageShape<typeof en> = {
       to: 'Odredište',
       toHint: 'Na primjer: Sveučilišni kampus',
       distance: 'Udaljenost (u jednom smjeru)',
-      distanceHint: 'Upišite udaljenost ili je pronađite na karti ispod. Sve mogućnosti koriste ovu udaljenost.',
+      distanceHint: 'Upišite udaljenost u km. Ne znate je? Pronađite je odmah ispod iz mjesta koja ste upisali. Sve mogućnosti koriste ovu udaljenost.',
       passengers: 'Broj osoba koje putuju zajedno, uključujući vas',
       passengersShared: 'U automobilu emisije i troškove dijele svi u vozilu (1–{max}). Rezultati su po osobi.',
       passengersHint: '1–{max}. Rezultati su prikazani po osobi.',
@@ -156,6 +156,7 @@ export const compare: MessageShape<typeof en> = {
     },
     validation: {
       distanceRequired: 'Unesite udaljenost u kilometrima.',
+      distanceRequiredLookup: 'Unesite udaljenost u kilometrima. Ne znate je? Pritisnite „{lookUp}” odmah ispod da je pronađete iz svojih mjesta.',
       distanceNumber: 'Unesite udaljenost kao broj, na primjer 12 ili 12,5.',
       distancePositive: 'Udaljenost mora biti veća od 0 km.',
       distanceMax: 'Unesite udaljenost od najviše {max} km.',
