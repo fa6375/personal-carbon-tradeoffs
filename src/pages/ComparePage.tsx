@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import { PageHeader } from '../components/PageHeader'
 import { AlternativeScenario } from '../features/compare/components/AlternativeScenario'
 import { CalculationBreakdown } from '../features/compare/components/CalculationBreakdown'
@@ -18,6 +19,7 @@ import { DataError } from '../lib/dataErrors'
 import { dataErrorCode } from '../lib/errorMessages'
 import { t as translate, useI18n, type MessageKey } from '../i18n'
 import { DEFAULT_PRIORITIES, NO_PRIORITY_ERROR } from '../features/compare/criteria'
+import { formatNumber, formatPeople } from '../features/compare/format'
 import type {
   CompareProblem,
   CompareView,
@@ -83,6 +85,19 @@ export function ComparePage() {
   const [lastSavedId, setLastSavedId] = useState<string | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const viewRef = useRef<HTMLElement>(null)
+  // UX-02: What if changes that are shown but not applied, and where the user wanted to go.
+  const [scenarioPending, setScenarioPending] = useState(false)
+  const [leaveScenario, setLeaveScenario] = useState<(() => void) | null>(null)
+  const onScenarioPending = useCallback((pending: boolean) => setScenarioPending(pending), [])
+
+  /** Runs a navigation, but first asks if it would drop unapplied What if changes. */
+  function leaving(action: () => void) {
+    if (view.name === 'scenario' && scenarioPending) {
+      setLeaveScenario(() => action)
+      return
+    }
+    action()
+  }
   const repository = useComparisonRepository()
   const { status: authStatus } = useAuth()
 
@@ -351,6 +366,7 @@ export function ComparePage() {
           <AlternativeScenario
             result={result}
             onCancel={() => go({ name: 'results' })}
+            onPendingChange={onScenarioPending}
             onApply={(input) => {
               setModes(input.modes)
               setJourneyValues(toFormValues(input.journey))
@@ -377,6 +393,26 @@ export function ComparePage() {
 
   return (
     <div className="compare-page">
+      {result && (
+        <ConfirmDialog
+          open={leaveScenario !== null}
+          title={t('compare.scenario.leaveTitle')}
+          message={t('compare.scenario.leaveText', {
+            use: t('compare.scenario.use'),
+            distance: formatNumber(result.input.journey.distanceKm),
+            people: formatPeople(result.input.journey.passengers),
+          })}
+          confirmLabel={t('compare.scenario.leaveConfirm')}
+          cancelLabel={t('compare.scenario.keepEditing')}
+          onCancel={() => setLeaveScenario(null)}
+          onConfirm={() => {
+            const action = leaveScenario
+            setLeaveScenario(null)
+            setScenarioPending(false)
+            action?.()
+          }}
+        />
+      )}
       <PageHeader
         eyebrow={t('compare.eyebrow')}
         title={t('compare.title')}
@@ -418,7 +454,9 @@ export function ComparePage() {
                     type="button"
                     className="compare-tabs__button"
                     aria-current={view.name === tab.name ? 'page' : undefined}
-                    onClick={() => go({ name: tab.name } as CompareView)}
+                    onClick={() => {
+                      if (tab.name !== view.name) leaving(() => go({ name: tab.name } as CompareView))
+                    }}
                   >
                     {t(tab.labelKey)}
                   </button>
@@ -427,10 +465,10 @@ export function ComparePage() {
             </ul>
           </nav>
           <div className="compare-toolbar__actions">
-            <button type="button" className="compare-link-button" onClick={() => go({ name: 'transport' })}>
+            <button type="button" className="compare-link-button" onClick={() => leaving(() => go({ name: 'transport' }))}>
               {t('compare.editChoices')}
             </button>
-            <button type="button" className="compare-link-button" onClick={startNew}>
+            <button type="button" className="compare-link-button" onClick={() => leaving(startNew)}>
               {t('compare.newComparison')}
             </button>
           </div>

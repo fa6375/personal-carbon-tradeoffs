@@ -1,5 +1,6 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Button } from '../../../components/Button'
+import { Icon } from '../../../components/Icon'
 import { useI18n } from '../../../i18n'
 import { RichText } from '../../../i18n/RichText'
 import { ComparisonError, calculateComparison, totalWeight } from '../calculate'
@@ -21,10 +22,12 @@ interface AlternativeScenarioProps {
   result: ComparisonResult
   onApply: (input: ComparisonInput) => void
   onCancel: () => void
+  /** Tells the page whether there are changes that are shown but not applied yet (UX-02). */
+  onPendingChange?: (pending: boolean) => void
 }
 
 /** Screen 8 — Alternative scenario. Changes are recalculated live next to the current result. */
-export function AlternativeScenario({ result, onApply, onCancel }: AlternativeScenarioProps) {
+export function AlternativeScenario({ result, onApply, onCancel, onPendingChange }: AlternativeScenarioProps) {
   const { t } = useI18n()
   const current = result.input
   const [modes, setModes] = useState<TransportOptionId[]>(current.modes)
@@ -66,6 +69,20 @@ export function AlternativeScenario({ result, onApply, onCancel }: AlternativeSc
       priorities.emissions !== current.priorities.emissions ||
       priorities.cost !== current.priorities.cost ||
       priorities.time !== current.priorities.time)
+
+  // Changes that were edited but not applied, even if a field is currently invalid.
+  const edited =
+    modes.join() !== current.modes.join() ||
+    distance.trim() !== String(current.journey.distanceKm) ||
+    passengers.trim() !== String(current.journey.passengers) ||
+    priorities.emissions !== current.priorities.emissions ||
+    priorities.cost !== current.priorities.cost ||
+    priorities.time !== current.priorities.time
+
+  useEffect(() => {
+    onPendingChange?.(edited)
+  }, [edited, onPendingChange])
+  useEffect(() => () => onPendingChange?.(false), [onPendingChange])
 
   function reset() {
     setModes(current.modes)
@@ -150,6 +167,19 @@ export function AlternativeScenario({ result, onApply, onCancel }: AlternativeSc
           className="compare-scenario__result"
         >
           <div aria-live="polite">
+            {edited && (
+              <div className="compare-notice compare-notice--warning compare-scenario__preview" role="status">
+                <Icon name="info" size={16} />
+                <p>
+                  <strong>{t('compare.scenario.previewTitle')}</strong>{' '}
+                  {t('compare.scenario.previewText', {
+                    distance: formatNumber(current.journey.distanceKm),
+                    people: formatPeople(current.journey.passengers),
+                    use: t('compare.scenario.use'),
+                  })}
+                </p>
+              </div>
+            )}
             {hasErrors && (
               <p className="compare-muted">{t('compare.scenario.fixFields')}</p>
             )}
@@ -196,7 +226,11 @@ export function AlternativeScenario({ result, onApply, onCancel }: AlternativeSc
             <Button variant="secondary" onClick={onCancel}>
               {t('compare.scenario.cancel')}
             </Button>
-            <Button disabled={!scenario || !changed} onClick={() => scenario && onApply(scenario.input)}>
+            <Button
+              className={changed ? 'compare-scenario__apply--pending' : undefined}
+              disabled={!scenario || !changed}
+              onClick={() => scenario && onApply(scenario.input)}
+            >
               {t('compare.scenario.use')}
             </Button>
           </div>
