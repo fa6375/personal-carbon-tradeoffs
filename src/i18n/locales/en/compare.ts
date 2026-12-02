@@ -37,6 +37,13 @@ export const compare = {
     backToStart: 'Back to start',
     editChoices: 'Edit choices',
     newComparison: 'New comparison',
+    newComparisonConfirm: {
+      title: 'Start a new comparison?',
+      message: 'This clears your current comparison ({from} → {to}): the options, journey, priorities and results.',
+      notSaved: 'It is not saved yet – save it first if you want to keep it.',
+      saved: 'It is saved, so you can open it again from Saved comparisons.',
+      confirm: 'Start new comparison',
+    },
     openingSaved: 'Opening saved comparison…',
     announce: {
       opened: 'Opened saved comparison “{name}”.',
