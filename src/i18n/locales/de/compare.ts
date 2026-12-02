@@ -141,7 +141,7 @@ export const compare: MessageShape<typeof en> = {
       to: 'Ziel',
       toHint: 'Zum Beispiel: Universitätscampus',
       distance: 'Entfernung (einfache Strecke)',
-      distanceHint: 'Geben Sie die Entfernung ein oder suchen Sie sie unten auf der Karte. Alle Optionen verwenden diese Entfernung.',
+      distanceHint: 'Geben Sie die Entfernung in km ein. Sie kennen sie nicht? Suchen Sie sie direkt darunter anhand der eingegebenen Orte. Alle Optionen verwenden diese Entfernung.',
       passengers: 'Personen, die zusammen fahren, Sie eingeschlossen',
       passengersShared: 'Im Auto werden Emissionen und Kosten auf alle Mitfahrenden verteilt (1–{max}). Ergebnisse gelten pro Person.',
       passengersHint: '1–{max}. Ergebnisse werden pro Person angezeigt.',
@@ -154,6 +154,7 @@ export const compare: MessageShape<typeof en> = {
     },
     validation: {
       distanceRequired: 'Geben Sie die Entfernung in Kilometern ein.',
+      distanceRequiredLookup: 'Geben Sie die Entfernung in Kilometern ein. Sie kennen sie nicht? Drücken Sie direkt darunter auf „{lookUp}“, um sie anhand Ihrer Orte zu finden.',
       distanceNumber: 'Geben Sie die Entfernung als Zahl ein, zum Beispiel 12 oder 12,5.',
       distancePositive: 'Die Entfernung muss größer als 0 km sein.',
       distanceMax: 'Geben Sie eine Entfernung von höchstens {max} km ein.',

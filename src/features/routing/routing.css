@@ -13,6 +13,22 @@
   font-weight: 650;
 }
 
+/* UX-01: the distance is still missing, so the look-up is the main way to get it. */
+.route-lookup--needed {
+  border: 2px solid var(--color-primary);
+  background: var(--color-primary-softer);
+}
+
+.route-lookup__title--needed {
+  font-size: var(--text-base, 1rem);
+  color: var(--color-primary-text);
+}
+
+.route-lookup__needed-text {
+  margin: calc(var(--space-2) * -1) 0 0;
+  font-size: var(--text-sm);
+}
+
 .route-lookup__optional,
 .route-lookup__muted,
 .route-lookup__credit {

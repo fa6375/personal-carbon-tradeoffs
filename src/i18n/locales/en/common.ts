@@ -141,6 +141,9 @@ export const common = {
   },
   routing: {
     title: 'Find the distance on a map',
+    neededTitle: 'Don’t know the distance?',
+    neededText: 'Find it from the places you typed: {from} → {to}.',
+    neededTextMissing: 'Type a starting point and a destination above, then find the distance here.',
     from: 'From',
     to: 'To',
     lookUp: 'Look up distance',

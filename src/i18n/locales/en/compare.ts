@@ -138,7 +138,7 @@ export const compare = {
       to: 'Destination',
       toHint: 'For example: University campus',
       distance: 'Distance (one way)',
-      distanceHint: 'Type the distance, or look it up on the map below. Every option uses this one distance.',
+      distanceHint: 'Type the distance in km. Don’t know it? Look it up just below from the places you typed. Every option uses this one distance.',
       passengers: 'People travelling together, including you',
       passengersShared: 'In a car, emissions and costs are shared between everyone in it (1–{max}). Results are per person.',
       passengersHint: '1–{max}. Results are shown per person.',
@@ -151,6 +151,7 @@ export const compare = {
     },
     validation: {
       distanceRequired: 'Enter the distance in kilometres.',
+      distanceRequiredLookup: 'Enter the distance in kilometres. Don’t know it? Press “{lookUp}” just below to find it from your places.',
       distanceNumber: 'Enter the distance as a number, for example 12 or 12.5.',
       distancePositive: 'The distance must be more than 0 km.',
       distanceMax: 'Enter a distance of at most {max} km.',

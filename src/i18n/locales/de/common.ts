@@ -148,6 +148,9 @@ export const common: MessageShape<typeof en> = {
   },
   routing: {
     title: 'Entfernung auf der Karte suchen',
+    neededTitle: 'Sie kennen die Entfernung nicht?',
+    neededText: 'Finden Sie sie anhand der eingegebenen Orte: {from} → {to}.',
+    neededTextMissing: 'Geben Sie oben einen Start und ein Ziel ein und suchen Sie dann hier die Entfernung.',
     from: 'Von',
     to: 'Nach',
     lookUp: 'Entfernung suchen',
