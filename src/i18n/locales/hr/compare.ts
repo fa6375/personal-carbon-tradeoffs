@@ -40,6 +40,13 @@ export const compare: MessageShape<typeof en> = {
     backToStart: 'Natrag na početak',
     editChoices: 'Uredi izbore',
     newComparison: 'Nova usporedba',
+    newComparisonConfirm: {
+      title: 'Započeti novu usporedbu?',
+      message: 'Time se briše vaša trenutačna usporedba ({from} → {to}): mogućnosti, putovanje, prioriteti i rezultati.',
+      notSaved: 'Još nije spremljena – spremite je prvo ako je želite zadržati.',
+      saved: 'Spremljena je, pa je možete ponovno otvoriti u Spremljenim usporedbama.',
+      confirm: 'Započni novu usporedbu',
+    },
     openingSaved: 'Otvaranje spremljene usporedbe…',
     announce: {
       opened: 'Otvorena je spremljena usporedba „{name}”.',

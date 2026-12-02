@@ -9,6 +9,7 @@ import { CompareStart } from '../features/compare/components/CompareStart'
 import { BackButton, LoadingState } from '../features/compare/components/CompareUi'
 import { ComparisonResults } from '../features/compare/components/ComparisonResults'
 import { JourneyDetails } from '../features/compare/components/JourneyDetails'
+import { NewComparisonDialog } from '../features/compare/components/NewComparisonDialog'
 import { RecommendedOption } from '../features/compare/components/RecommendedOption'
 import { SaveComparison } from '../features/compare/components/SaveComparison'
 import { SetPriorities } from '../features/compare/components/SetPriorities'
@@ -100,6 +101,8 @@ export function ComparePage() {
   }
   const repository = useComparisonRepository()
   const { status: authStatus } = useAuth()
+  // UX-04: "New comparison" asks before it clears an existing comparison.
+  const [confirmNew, setConfirmNew] = useState(false)
 
   function go(next: CompareView, announce: string | null = null) {
     setView(next)
@@ -224,7 +227,17 @@ export function ComparePage() {
     return { name: 'priorities' }
   }
 
+  /** Starts a new comparison, but first asks if that would clear an existing one. */
   function startNew() {
+    if (result) {
+      setConfirmNew(true)
+      return
+    }
+    clearAndStart()
+  }
+
+  function clearAndStart() {
+    setConfirmNew(false)
     setModes([])
     setJourneyValues(EMPTY_JOURNEY)
     setPriorities(DEFAULT_PRIORITIES)
@@ -497,6 +510,14 @@ export function ComparePage() {
         )}
         {renderView()}
       </section>
+
+      <NewComparisonDialog
+        open={confirmNew}
+        result={result}
+        saved={saved !== null}
+        onConfirm={clearAndStart}
+        onCancel={() => setConfirmNew(false)}
+      />
     </div>
   )
 }

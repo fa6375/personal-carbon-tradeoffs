@@ -40,6 +40,13 @@ export const compare: MessageShape<typeof en> = {
     backToStart: 'Zurück zum Anfang',
     editChoices: 'Auswahl bearbeiten',
     newComparison: 'Neuer Vergleich',
+    newComparisonConfirm: {
+      title: 'Einen neuen Vergleich starten?',
+      message: 'Dadurch wird Ihr aktueller Vergleich ({from} → {to}) gelöscht: Optionen, Strecke, Prioritäten und Ergebnisse.',
+      notSaved: 'Er ist noch nicht gespeichert – speichern Sie ihn zuerst, wenn Sie ihn behalten möchten.',
+      saved: 'Er ist gespeichert, Sie können ihn unter Gespeicherte Vergleiche wieder öffnen.',
+      confirm: 'Neuen Vergleich starten',
+    },
     openingSaved: 'Gespeicherter Vergleich wird geöffnet…',
     announce: {
       opened: 'Gespeicherter Vergleich „{name}“ geöffnet.',
