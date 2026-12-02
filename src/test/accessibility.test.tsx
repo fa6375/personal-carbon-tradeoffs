@@ -81,7 +81,7 @@ const SCREENS: [string, () => ReactElement][] = [
   ['Compare: transport', () => <ChooseTransport initial={[]} onContinue={noop} onBack={noop} />],
   ['Compare: journey', () => <JourneyDetails initial={EMPTY_JOURNEY} modes={['bus', 'car']} onContinue={noop} onBack={noop} />],
   ['Compare: priorities', () => <SetPriorities initial={DEFAULT_PRIORITIES} onCompare={noop} onBack={noop} />],
-  ['Compare: results', () => <ComparisonResults result={comparison} onRecommendation={noop} onBreakdown={noop} onScenario={noop} />],
+  ['Compare: results', () => <ComparisonResults result={comparison} onRecommendation={noop} onBreakdown={noop} onScenario={noop} onPriorities={noop} />],
   ['Compare: breakdown', () => <CalculationBreakdown result={comparison} />],
   ['Compare: recommendation', () => <RecommendedOption result={comparison} onScenario={noop} onSave={noop} />],
   ['Compare: scenario', () => <AlternativeScenario result={comparison} onApply={noop} onCancel={noop} />],

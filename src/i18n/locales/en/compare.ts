@@ -207,6 +207,12 @@ export const compare = {
       howCalculated: 'How this was calculated',
       tryScenario: 'Try another scenario',
       seeRecommendation: 'See recommendation',
+      matchExplainTitle: 'What “% match” means',
+      matchExplain:
+        'It shows how well each option fits the priorities you set, compared with the other options here. 100% is the best fit of these options for you – it is not a quality or safety rating.',
+      matchPriorities: 'Based on your priorities: {list}.',
+      changePriorities: 'Change priorities',
+      howMatch: 'How the match is worked out',
     },
     breakdown: {
       method: 'Method',

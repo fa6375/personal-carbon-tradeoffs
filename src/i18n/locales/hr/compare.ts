@@ -212,6 +212,12 @@ export const compare: MessageShape<typeof en> = {
       howCalculated: 'Kako je izračunato',
       tryScenario: 'Isprobaj drugi scenarij',
       seeRecommendation: 'Pogledaj preporuku',
+      matchExplainTitle: 'Što znači „% podudaranja”',
+      matchExplain:
+        'Pokazuje koliko svaka mogućnost odgovara prioritetima koje ste postavili, u usporedbi s ostalim mogućnostima ovdje. 100 % je najbolje podudaranje među ovim mogućnostima za vas – to nije ocjena kvalitete ili sigurnosti.',
+      matchPriorities: 'Prema vašim prioritetima: {list}.',
+      changePriorities: 'Promijeni prioritete',
+      howMatch: 'Kako se računa podudaranje',
     },
     breakdown: {
       method: 'Metoda',
