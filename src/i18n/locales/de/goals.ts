@@ -16,11 +16,11 @@ export const goals: MessageShape<typeof en> = {
     backTo: 'Zurück: {step}',
     nextTo: 'Weiter: {step}',
     stages: {
-      setup: { label: 'Einrichten', title: 'CO₂-Budget festlegen', description: 'Entscheiden Sie, wie stark und wie schnell Sie Ihre Emissionen senken möchten.' },
-      allocate: { label: 'Verteilen', title: 'Budget verteilen', description: 'Teilen Sie Ihr Budget auf Kategorien auf und wählen Sie, was Ihnen am wichtigsten ist.' },
-      plan: { label: 'Planen', title: 'Monate planen', description: 'Sehen Sie Ihre Monatsziele und wählen Sie Änderungen, die zu Ihren Prioritäten passen.' },
-      track: { label: 'Verfolgen', title: 'Verfolgen und anpassen', description: 'Prüfen Sie, wie dieser Monat läuft, und verschieben Sie Budget, wo Sie es brauchen.' },
-      summary: { label: 'Übersicht', title: 'Ihr CO₂-Budget', description: 'Überprüfen Sie Ihren gesamten Plan.' },
+      setup: { label: 'Einrichten', stepperLabel: 'Einrich\u00ADten', title: 'CO₂-Budget festlegen', description: 'Entscheiden Sie, wie stark und wie schnell Sie Ihre Emissionen senken möchten.' },
+      allocate: { label: 'Verteilen', stepperLabel: 'Ver\u00ADteilen', title: 'Budget verteilen', description: 'Teilen Sie Ihr Budget auf Kategorien auf und wählen Sie, was Ihnen am wichtigsten ist.' },
+      plan: { label: 'Planen', stepperLabel: 'Pla\u00ADnen', title: 'Monate planen', description: 'Sehen Sie Ihre Monatsziele und wählen Sie Änderungen, die zu Ihren Prioritäten passen.' },
+      track: { label: 'Verfolgen', stepperLabel: 'Ver\u00ADfolgen', title: 'Verfolgen und anpassen', description: 'Prüfen Sie, wie dieser Monat läuft, und verschieben Sie Budget, wo Sie es brauchen.' },
+      summary: { label: 'Übersicht', stepperLabel: 'Über\u00ADsicht', title: 'Ihr CO₂-Budget', description: 'Überprüfen Sie Ihren gesamten Plan.' },
     },
     sync: {
       new: 'Dieser Plan wird in Ihrem Konto gespeichert, sobald Sie etwas ändern.',

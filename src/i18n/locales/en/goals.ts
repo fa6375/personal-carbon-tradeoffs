@@ -13,11 +13,11 @@ export const goals = {
     backTo: 'Back: {step}',
     nextTo: 'Next: {step}',
     stages: {
-      setup: { label: 'Set up', title: 'Set your carbon budget', description: 'Decide how far and how fast you want to reduce your emissions.' },
-      allocate: { label: 'Allocate', title: 'Allocate your budget', description: 'Split your budget across categories and choose what matters most.' },
-      plan: { label: 'Plan', title: 'Plan your months', description: 'See your monthly targets and pick changes that fit your priorities.' },
-      track: { label: 'Track', title: 'Track and adjust', description: 'Check how this month is going and move budget where you need it.' },
-      summary: { label: 'Summary', title: 'Your carbon budget', description: 'Review your whole plan.' },
+      setup: { label: 'Set up', stepperLabel: 'Set up', title: 'Set your carbon budget', description: 'Decide how far and how fast you want to reduce your emissions.' },
+      allocate: { label: 'Allocate', stepperLabel: 'Allo\u00ADcate', title: 'Allocate your budget', description: 'Split your budget across categories and choose what matters most.' },
+      plan: { label: 'Plan', stepperLabel: 'Plan', title: 'Plan your months', description: 'See your monthly targets and pick changes that fit your priorities.' },
+      track: { label: 'Track', stepperLabel: 'Track', title: 'Track and adjust', description: 'Check how this month is going and move budget where you need it.' },
+      summary: { label: 'Summary', stepperLabel: 'Sum\u00ADmary', title: 'Your carbon budget', description: 'Review your whole plan.' },
     },
     sync: {
       new: 'This plan is saved to your account as soon as you change something.',

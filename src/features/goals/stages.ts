@@ -4,6 +4,8 @@ import type { GoalsStageId } from './types'
 export interface GoalsStage {
   id: GoalsStageId
   label: string
+  /** Label for the step bar, with soft hyphens so long words can wrap on narrow phones (UX-08). */
+  stepperLabel: string
   title: string
   description: string
 }
@@ -22,6 +24,9 @@ export const GOALS_STAGES: GoalsStage[] = (['setup', 'allocate', 'plan', 'track'
     id,
     get label() {
       return t(`goals.stages.${id}.label`)
+    },
+    get stepperLabel() {
+      return t(`goals.stages.${id}.stepperLabel`)
     },
     get title() {
       return t(`goals.stages.${id}.title`)
