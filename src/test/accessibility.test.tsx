@@ -78,7 +78,7 @@ const SCREENS: [string, () => ReactElement][] = [
   ['Goals: monthly plan', () => <MonthlyPlan plan={plan} currentMonth={plan.startMonth} />],
   ['Goals: opportunities', () => <ReductionOpportunities plan={plan} dispatch={noop} />],
   ['Goals: progress', () => <GoalProgress plan={plan} tracked={tracked} currentMonth={plan.startMonth} />],
-  ['Goals: adjustment', () => <BudgetAdjustmentForm plan={plan} dispatch={noop} onApplied={noop} />],
+  ['Goals: adjustment', () => <BudgetAdjustmentForm plan={plan} dispatch={noop} onApplied={noop} currentMonth={plan.startMonth} />],
   ['Goals: adjustment details', () => <AdjustmentDetails plan={plan} selectedId={null} onSelect={noop} dispatch={noop} />],
   ['Goals: adjustment details with undo', () => <AdjustmentDetails plan={adjustedPlan} selectedId={null} onSelect={noop} dispatch={noop} />],
   ['Goals: summary', () => <BudgetSummary plan={plan} dispatch={noop} onEdit={noop} currentMonth={plan.startMonth} />],

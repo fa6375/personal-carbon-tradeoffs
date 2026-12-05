@@ -1,8 +1,8 @@
 import { useState, type Dispatch, type FormEvent } from 'react'
 import { Button } from '../../../components/Button'
 import { useI18n, type MessageKey, type MessageParams } from '../../../i18n'
-import { getBaselineKg, getBudgetKg, roundKg, shareToKg } from '../budget'
-import { formatKg, formatPercentValue } from '../format'
+import { getBaselineKg, getBudgetKg, getPlanMonth, roundKg, shareToKg } from '../budget'
+import { formatKg, formatMonth, formatPercentValue } from '../format'
 import { canUndoAdjustment, type GoalPlanAction } from '../goalPlanReducer'
 import { CATEGORIES, getCategoryLabel, REDUCTION_LIMITS } from '../sampleData'
 import type { CategoryId, GoalPlan } from '../types'
@@ -13,6 +13,8 @@ interface BudgetAdjustmentFormProps {
   dispatch: Dispatch<GoalPlanAction>
   /** Called with the new adjustment's id after it is applied. */
   onApplied: (id: string) => void
+  /** The current calendar month, "YYYY-MM", for this month's target. */
+  currentMonth: string
 }
 
 type Mode = 'reallocate' | 'goal'
@@ -36,7 +38,7 @@ function newId(): string {
 }
 
 /** Screen 6 – Budget adjustment. */
-export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjustmentFormProps) {
+export function BudgetAdjustmentForm({ plan, dispatch, onApplied, currentMonth }: BudgetAdjustmentFormProps) {
   const { t } = useI18n()
   const [mode, setMode] = useState<Mode>('reallocate')
   const [from, setFrom] = useState<CategoryId>('transport')
@@ -51,14 +53,20 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
   const text = (value?: Message) => (value ? t(value.key, value.params) : '')
 
   const budgetKg = getBudgetKg(plan)
+  // Both amounts are named on this screen, like in Goal progress (UX-07).
+  const monthTargetKg = getPlanMonth(plan, currentMonth).targetKg
+  const finalMonth = formatMonth(plan.startMonth, plan.durationMonths - 1)
   const available = plan.allocation[from]
   const points = Number(amount)
   const previewKg = Number.isInteger(points) && points > 0 ? roundKg((budgetKg * points) / 100) : 0
+  const previewMonthKg = Number.isInteger(points) && points > 0 ? roundKg((monthTargetKg * points) / 100) : 0
   const newReduction = Number(reduction)
   const newBudgetKg =
     Number.isInteger(newReduction) && newReduction >= REDUCTION_LIMITS.min && newReduction <= REDUCTION_LIMITS.max
       ? roundKg(getBaselineKg(plan) * (1 - newReduction / 100))
       : null
+  const newMonthTargetKg =
+    newBudgetKg === null ? null : getPlanMonth({ ...plan, reductionPercent: newReduction }, currentMonth).targetKg
 
   function validate(): FormErrors {
     const result: FormErrors = {}
@@ -140,6 +148,7 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
 
   return (
     <Panel id="goals-adjust-title" title={t('goals.adjust.title')} description={t('goals.adjust.description')}>
+      <p className="goals-hint goals-adjust__terms">{t('goals.adjust.terms', { month: finalMonth })}</p>
       <form className="goals-form" noValidate onSubmit={handleSubmit}>
         <fieldset className="goals-fieldset">
           <legend className="goals-label">{t('goals.adjust.legend')}</legend>
@@ -162,7 +171,9 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
 
         {mode === 'reallocate' ? (
           <>
-            <p className="goals-hint">{t('goals.adjust.totalStays', { kg: formatKg(budgetKg) })}</p>
+            <p className="goals-hint">
+              {t('goals.adjust.totalStays', { current: formatKg(monthTargetKg), final: formatKg(budgetKg) })}
+            </p>
             <div className="goals-form__row">
               <div className="goals-field">
                 <label className="goals-label" htmlFor="adjust-from">
@@ -227,7 +238,9 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
                 onChange={(event) => setAmount(event.target.value)}
               />
               <p id="adjust-amount-hint" className="goals-hint">
-                {previewKg > 0 ? `${t('goals.adjust.amountPreview', { kg: formatKg(previewKg) })} ` : ''}
+                {previewKg > 0
+                  ? `${t('goals.adjust.amountPreview', { now: formatKg(previewMonthKg), final: formatKg(previewKg) })} `
+                  : ''}
                 {t('goals.adjust.available', {
                   category: getCategoryLabel(from),
                   percent: formatPercentValue(available),
@@ -261,9 +274,17 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
               onChange={(event) => setReduction(event.target.value)}
             />
             <p id="adjust-reduction-hint" className="goals-hint">
-              {t('goals.adjust.goalNow', { percent: formatPercentValue(plan.reductionPercent), kg: formatKg(budgetKg) })}
-              {newBudgetKg !== null && newReduction !== plan.reductionPercent
-                ? ` ${t('goals.adjust.goalPreview', { percent: formatPercentValue(newReduction), kg: formatKg(newBudgetKg) })}`
+              {t('goals.adjust.goalNow', {
+                percent: formatPercentValue(plan.reductionPercent),
+                kg: formatKg(budgetKg),
+                current: formatKg(monthTargetKg),
+              })}
+              {newBudgetKg !== null && newMonthTargetKg !== null && newReduction !== plan.reductionPercent
+                ? ` ${t('goals.adjust.goalPreview', {
+                    percent: formatPercentValue(newReduction),
+                    kg: formatKg(newBudgetKg),
+                    current: formatKg(newMonthTargetKg),
+                  })}`
                 : ''}{' '}
               {t('goals.adjust.sharesStay')}
             </p>
