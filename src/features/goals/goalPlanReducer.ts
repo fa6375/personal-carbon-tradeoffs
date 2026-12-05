@@ -5,7 +5,7 @@
  * is held in memory only (see goalPlanStore.ts); saving it to the project
  * database is planned but not implemented.
  */
-import { allocationFromAmounts, getBudgetKg } from './budget'
+import { allocationFromAmounts, getBudgetKg, rebalanceAllocation } from './budget'
 import { toYearMonth } from './format'
 import { DEFAULT_PRIORITIES, REDUCTION_LIMITS, SAMPLE_BASELINE } from './sampleData'
 import type { Baseline, CategoryId, GoalPlan, PriorityId } from './types'
@@ -44,11 +44,6 @@ export function createInitialPlan(): GoalPlan {
   }
 }
 
-function clampPercent(value: number): number {
-  if (Number.isNaN(value)) return 0
-  return Math.min(100, Math.max(0, Math.round(value)))
-}
-
 export function isValidReduction(value: number): boolean {
   return Number.isInteger(value) && value >= REDUCTION_LIMITS.min && value <= REDUCTION_LIMITS.max
 }
@@ -68,10 +63,8 @@ export function goalPlanReducer(plan: GoalPlan, action: GoalPlanAction): GoalPla
       return { ...plan, startMonth: action.month }
 
     case 'setAllocation':
-      return {
-        ...plan,
-        allocation: { ...plan.allocation, [action.category]: clampPercent(action.percent) },
-      }
+      // The other categories make room, so the shares always add up to 100% (UX-05).
+      return { ...plan, allocation: rebalanceAllocation(plan.allocation, action.category, action.percent) }
 
     case 'resetAllocation':
       return { ...plan, allocation: allocationFromAmounts(plan.baseline.amounts) }

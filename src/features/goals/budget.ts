@@ -98,6 +98,32 @@ export function allocationFromAmounts(amounts: CategoryAmounts): Allocation {
   return allocation
 }
 
+/**
+ * Sets one category's share and shares the rest of the 100% between the other
+ * categories in their current proportions (evenly if they are all 0), so the
+ * total always stays at 100% (UX-05). Whole percentages, largest-remainder
+ * rounding.
+ */
+export function rebalanceAllocation(allocation: Allocation, category: CategoryId, percent: number): Allocation {
+  const value = Number.isNaN(percent) ? 0 : Math.min(100, Math.max(0, Math.round(percent)))
+  const others = CATEGORY_IDS.filter((id) => id !== category)
+  const rest = 100 - value
+  const othersTotal = others.reduce((sum, id) => sum + Math.max(0, allocation[id]), 0)
+  const exact = others.map((id) => ({
+    id,
+    value: othersTotal > 0 ? (rest * Math.max(0, allocation[id])) / othersTotal : rest / others.length,
+  }))
+  const next = { ...allocation, [category]: value }
+  for (const { id, value: share } of exact) next[id] = Math.floor(share)
+  let remaining = rest - others.reduce((sum, id) => sum + next[id], 0)
+  for (const { id } of [...exact].sort((a, b) => (b.value % 1) - (a.value % 1))) {
+    if (remaining <= 0) break
+    next[id] += 1
+    remaining -= 1
+  }
+  return next
+}
+
 /** Number of whole months from one "YYYY-MM" to another (negative if earlier). */
 export function monthsBetween(from: string, to: string): number {
   const [fromYear, fromMonth] = from.split('-').map(Number)

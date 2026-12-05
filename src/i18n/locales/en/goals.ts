@@ -169,6 +169,7 @@ export const goals = {
       remaining: '{percent} ({kg}) of your budget is not allocated yet. Raise a category until the total is 100%.',
       over: 'You have allocated {total}, which is {over} more than your budget. Lower a category until the total is 100%.',
       matchCurrent: 'Match my current split',
+      autoBalance: 'When you move one slider, the other categories change with it, so the total always stays at 100%.',
     },
     priorityScreen: {
       title: 'Trade-off priorities',

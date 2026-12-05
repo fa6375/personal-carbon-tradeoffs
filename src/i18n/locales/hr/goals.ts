@@ -172,6 +172,7 @@ export const goals: MessageShape<typeof en> = {
       remaining: '{percent} ({kg}) proračuna još nije raspoređeno. Povećajte neku kategoriju dok zbroj ne bude 100 %.',
       over: 'Rasporedili ste {total}, što je {over} više od proračuna. Smanjite neku kategoriju dok zbroj ne bude 100 %.',
       matchCurrent: 'Uskladi s trenutnom raspodjelom',
+      autoBalance: 'Kad pomaknete jedan klizač, ostale se kategorije mijenjaju s njim pa ukupni zbroj uvijek ostaje 100 %.',
     },
     priorityScreen: {
       title: 'Prioriteti kompromisa',
