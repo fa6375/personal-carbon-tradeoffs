@@ -3,7 +3,7 @@ import { Button } from '../../../components/Button'
 import { useI18n, type MessageKey, type MessageParams } from '../../../i18n'
 import { getBaselineKg, getBudgetKg, roundKg, shareToKg } from '../budget'
 import { formatKg, formatPercentValue } from '../format'
-import type { GoalPlanAction } from '../goalPlanReducer'
+import { canUndoAdjustment, type GoalPlanAction } from '../goalPlanReducer'
 import { CATEGORIES, getCategoryLabel, REDUCTION_LIMITS } from '../sampleData'
 import type { CategoryId, GoalPlan } from '../types'
 import { Panel } from './GoalsUi'
@@ -46,6 +46,8 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
   const [reason, setReason] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
   const [message, setMessage] = useState<Message | null>(null)
+  // The adjustment that was just applied, so it can be undone from here (UX-06).
+  const [lastId, setLastId] = useState<string | null>(null)
   const text = (value?: Message) => (value ? t(value.key, value.params) : '')
 
   const budgetKg = getBudgetKg(plan)
@@ -114,13 +116,22 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
       })
     }
     setReason('')
+    setLastId(id)
     onApplied(id)
+  }
+
+  function undoLast() {
+    if (!lastId) return
+    dispatch({ type: 'undoAdjustment', id: lastId })
+    setLastId(null)
+    setMessage({ key: 'goals.adjust.undone' })
   }
 
   function changeMode(next: Mode) {
     setMode(next)
     setErrors({})
     setMessage(null)
+    setLastId(null)
     if (next === 'goal') setReduction(String(plan.reductionPercent))
   }
 
@@ -281,9 +292,16 @@ export function BudgetAdjustmentForm({ plan, dispatch, onApplied }: BudgetAdjust
         <div className="goals-actions">
           <Button type="submit">{t('goals.adjust.apply')}</Button>
         </div>
-        <p className="goals-success" role="status">
-          {text(message ?? undefined)}
-        </p>
+        <div className="goals-success-row">
+          <p className="goals-success" role="status">
+            {text(message ?? undefined)}
+          </p>
+          {lastId && canUndoAdjustment(plan, lastId) && (
+            <Button variant="secondary" onClick={undoLast}>
+              {t('goals.adjust.undo')}
+            </Button>
+          )}
+        </div>
       </form>
     </Panel>
   )

@@ -279,6 +279,31 @@ textarea.goals-input {
   font-weight: 550;
 }
 
+/* Confirmation after an adjustment, with Undo next to it (UX-06). */
+.goals-success-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.goals-success-row .goals-success {
+  margin: 0;
+}
+
+.goals-undo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.goals-undo .goals-hint {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
 /* Segmented radio choices */
 .goals-choice-group {
   display: flex;

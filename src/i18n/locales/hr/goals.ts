@@ -282,6 +282,8 @@ export const goals: MessageShape<typeof en> = {
       },
       moved: 'Premješteno {percent} ({kg}) iz kategorije {from} u kategoriju {to}.',
       goalChanged: 'Cilj je promijenjen s {before} na {after}. Vaš mjesečni proračun sada je {kg}.',
+      undo: 'Poništi',
+      undone: 'Prilagodba je poništena. Proračun je vraćen na prethodne vrijednosti.',
     },
     details: {
       title: 'Pojedinosti prilagodbe proračuna',
@@ -304,6 +306,8 @@ export const goals: MessageShape<typeof en> = {
       after: 'Poslije',
       changed: '(promijenjeno)',
       total: 'Ukupno',
+      undo: 'Poništi ovu prilagodbu',
+      undoHint: 'Vraća proračun na vrijednosti iz stupca Prije i uklanja ovu prilagodbu s popisa.',
     },
     summary: {
       title: 'Sažetak proračuna emisija',

@@ -26,7 +26,7 @@ import { MonthlyPlan } from '../features/goals/components/MonthlyPlan'
 import { PersonalBudget } from '../features/goals/components/PersonalBudget'
 import { ReductionOpportunities } from '../features/goals/components/ReductionOpportunities'
 import { TradeoffPriorities } from '../features/goals/components/TradeoffPriorities'
-import { createInitialPlan } from '../features/goals/goalPlanReducer'
+import { createInitialPlan, goalPlanReducer } from '../features/goals/goalPlanReducer'
 import type { TrackedData } from '../features/goals/trackedEmissions'
 import { ActivityForm } from '../features/tracking/components/ActivityForm'
 import { AddActivity } from '../features/tracking/components/AddActivity'
@@ -43,6 +43,10 @@ setupTestEnvironment()
 
 const noop = () => undefined
 const plan = createInitialPlan()
+// A plan with one budget move, so the details and the Undo button are checked too (UX-06).
+const adjustedPlan = goalPlanReducer(plan, {
+  type: 'reallocate', id: 'a11y-1', createdAt: '2026-12-05T10:00:00.000Z', from: 'transport', to: 'food', percentPoints: 5, reason: '',
+})
 const tracked: TrackedData = {
   status: 'ready',
   error: null,
@@ -75,7 +79,8 @@ const SCREENS: [string, () => ReactElement][] = [
   ['Goals: opportunities', () => <ReductionOpportunities plan={plan} dispatch={noop} />],
   ['Goals: progress', () => <GoalProgress plan={plan} tracked={tracked} currentMonth={plan.startMonth} />],
   ['Goals: adjustment', () => <BudgetAdjustmentForm plan={plan} dispatch={noop} onApplied={noop} />],
-  ['Goals: adjustment details', () => <AdjustmentDetails plan={plan} selectedId={null} onSelect={noop} />],
+  ['Goals: adjustment details', () => <AdjustmentDetails plan={plan} selectedId={null} onSelect={noop} dispatch={noop} />],
+  ['Goals: adjustment details with undo', () => <AdjustmentDetails plan={adjustedPlan} selectedId={null} onSelect={noop} dispatch={noop} />],
   ['Goals: summary', () => <BudgetSummary plan={plan} dispatch={noop} onEdit={noop} currentMonth={plan.startMonth} />],
   ['Compare: start', () => <CompareStart hasCurrent={false} onStart={noop} onContinue={noop} />],
   ['Compare: transport', () => <ChooseTransport initial={[]} onContinue={noop} onBack={noop} />],

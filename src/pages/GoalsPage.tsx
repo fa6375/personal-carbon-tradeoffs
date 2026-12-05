@@ -133,6 +133,7 @@ export function GoalsPage() {
                     plan={plan}
                     selectedId={selectedAdjustmentId}
                     onSelect={setSelectedAdjustmentId}
+                    dispatch={dispatch}
                   />
                 </>
               )}

@@ -29,6 +29,7 @@ export type GoalPlanAction =
       reason: string
     }
   | { type: 'changeGoal'; id: string; createdAt: string; reductionPercent: number; reason: string }
+  | { type: 'undoAdjustment'; id: string }
   | { type: 'resetPlan' }
 
 export function createInitialPlan(): GoalPlan {
@@ -51,6 +52,24 @@ function clampPercent(value: number): number {
 
 export function isValidReduction(value: number): boolean {
   return Number.isInteger(value) && value >= REDUCTION_LIMITS.min && value <= REDUCTION_LIMITS.max
+}
+
+function sameAllocation(a: GoalPlan['allocation'], b: GoalPlan['allocation']): boolean {
+  return (Object.keys(a) as CategoryId[]).every((id) => a[id] === b[id])
+}
+
+/**
+ * Only the newest adjustment can be undone, and only while the plan still has
+ * the values it produced; otherwise undoing it would overwrite later changes (UX-06).
+ */
+export function canUndoAdjustment(plan: GoalPlan, id: string): boolean {
+  const newest = plan.adjustments[0]
+  return (
+    newest !== undefined &&
+    newest.id === id &&
+    plan.reductionPercent === newest.reductionAfter &&
+    sameAllocation(plan.allocation, newest.allocationAfter)
+  )
 }
 
 export function goalPlanReducer(plan: GoalPlan, action: GoalPlanAction): GoalPlan {
@@ -156,6 +175,17 @@ export function goalPlanReducer(plan: GoalPlan, action: GoalPlanAction): GoalPla
           },
           ...plan.adjustments,
         ],
+      }
+    }
+
+    case 'undoAdjustment': {
+      if (!canUndoAdjustment(plan, action.id)) return plan
+      const [newest, ...older] = plan.adjustments
+      return {
+        ...plan,
+        reductionPercent: newest.reductionBefore,
+        allocation: { ...newest.allocationBefore },
+        adjustments: older,
       }
     }
 

@@ -279,6 +279,8 @@ export const goals = {
       },
       moved: 'Moved {percent} ({kg}) from {from} to {to}.',
       goalChanged: 'Goal changed from {before} to {after}. Your monthly budget is now {kg}.',
+      undo: 'Undo',
+      undone: 'Adjustment undone. Your budget is back to how it was before.',
     },
     details: {
       title: 'Budget adjustment details',
@@ -301,6 +303,8 @@ export const goals = {
       after: 'After',
       changed: '(changed)',
       total: 'Total',
+      undo: 'Undo this adjustment',
+      undoHint: 'Puts your budget back to the values in the Before column and removes this adjustment from the list.',
     },
     summary: {
       title: 'Carbon budget summary',
