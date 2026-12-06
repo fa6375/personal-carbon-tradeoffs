@@ -4,6 +4,11 @@ import type { MessageShape } from '../../types'
 
 export const tracking: MessageShape<typeof en> = {
   tracking: {
+    unsavedWarning: 'Du hast ungespeicherte Änderungen. Verwerfen und verlassen? Wähle Abbrechen, um zu bleiben.',
+    undo: 'Rückgängig',
+    restored: 'Aktivität wiederhergestellt.',
+    restoreFailed: 'Aktivität konnte nicht wiederhergestellt werden.',
+
     eyebrow: 'CO₂-Tracking',
     title: 'Persönliches CO₂-Tracking',
     description: 'Erfassen Sie Ihre alltäglichen Wege, Ihre Ernährung und Ihren Energieverbrauch zu Hause und sehen Sie, woher Ihre Emissionen kommen.',
@@ -187,6 +192,8 @@ export const tracking: MessageShape<typeof en> = {
       sharedBy: '÷ {people}',
     },
     history: {
+      exactDate: 'Genaues Datum',
+      clearDate: 'Datum zurücksetzen',
       title: 'Alle Aktivitäten',
       filtersLabel: 'Aktivitäten filtern',
       search: 'Suche',

@@ -17,6 +17,7 @@ export interface ActivitiesState {
   create: (input: ActivityInput) => Promise<Activity>
   update: (id: string, input: ActivityInput) => Promise<Activity>
   remove: (id: string) => Promise<void>
+  restore: (activity: Activity) => Promise<Activity>
 }
 
 /** How long to wait for the first answer from the database before showing an error. */
@@ -90,11 +91,12 @@ export function useActivities(): ActivitiesState {
     (id: string, input: ActivityInput) => requireRepository().update(id, input),
     [requireRepository],
   )
+  const restore = useCallback((activity: Activity) => requireRepository().restore(activity), [requireRepository])
   const remove = useCallback((id: string) => requireRepository().remove(id), [requireRepository])
 
   if (!repository) {
     const code = getFirebase() ? 'not-signed-in' : 'not-configured'
-    return { status: 'error', activities: [], error: code, reload, create, update, remove }
+    return { status: 'error', activities: [], error: code, reload, create, update, remove, restore }
   }
 
   const current = loaded?.key === key ? loaded : null
@@ -106,5 +108,6 @@ export function useActivities(): ActivitiesState {
     create,
     update,
     remove,
+    restore,
   }
 }

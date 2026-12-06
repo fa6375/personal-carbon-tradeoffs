@@ -4,6 +4,11 @@ import type { MessageShape } from '../../types'
 
 export const tracking: MessageShape<typeof en> = {
   tracking: {
+    unsavedWarning: 'Imate nespremljene promjene. Odbaciti ih i otići? Odaberite Odustani za ostanak.',
+    undo: 'Poništi',
+    restored: 'Aktivnost je vraćena.',
+    restoreFailed: 'Aktivnost nije moguće vratiti.',
+
     eyebrow: 'Praćenje emisija',
     title: 'Osobno praćenje emisija',
     description: 'Bilježite svakodnevni prijevoz, hranu i potrošnju energije u kućanstvu i saznajte odakle dolaze vaše emisije.',
@@ -188,6 +193,8 @@ export const tracking: MessageShape<typeof en> = {
       sharedBy: '÷ {people}',
     },
     history: {
+      exactDate: 'Točan datum',
+      clearDate: 'Očisti datum',
       title: 'Sve aktivnosti',
       filtersLabel: 'Filtriraj aktivnosti',
       search: 'Pretraživanje',

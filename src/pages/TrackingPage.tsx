@@ -16,11 +16,11 @@ import {
   LoadingState,
 } from '../features/tracking/components/TrackingUi'
 import { categoryLabelLower } from '../features/tracking/labels'
-import type { ActivityInput, TrackingView } from '../features/tracking/types'
+import type { Activity, ActivityInput, TrackingView } from '../features/tracking/types'
 import { useActivities } from '../features/tracking/useActivities'
 import '../features/tracking/tracking.css'
 import { t as translate, useI18n, type MessageKey } from '../i18n'
-import { dataErrorText } from '../lib/errorMessages'
+import { dataErrorCode, dataErrorText } from '../lib/errorMessages'
 
 const TABS: { name: 'dashboard' | 'history' | 'breakdown'; labelKey: MessageKey }[] = [
   { name: 'dashboard', labelKey: 'tracking.tabs.dashboard' },
@@ -50,12 +50,17 @@ function viewTitle(view: TrackingView): string {
 /** Personal Carbon Tracking (Lazar Jovović). */
 export function TrackingPage() {
   const { t } = useI18n()
-  const { status, activities, error, reload, create, update, remove } = useActivities()
+  const { status, activities, error, reload, create, update, remove, restore } = useActivities()
   const [view, setView] = useState<TrackingView>({ name: 'dashboard' })
   const [message, setMessage] = useState<string | null>(null)
+  const [deleted, setDeleted] = useState<Activity | null>(null)
+  const [restoring, setRestoring] = useState(false)
+  const restoringRef = useRef(false)
+  const [restoreError, setRestoreError] = useState<string | null>(null)
   const viewRef = useRef<HTMLElement>(null)
 
-  function go(next: TrackingView, announce: string | null = null) {
+  function go(next: TrackingView, announce: string | null = null, saved = false) {
+    if (!saved && !window.dispatchEvent(new Event('tracking:beforeleave', { cancelable: true }))) return
     setView(next)
     setMessage(announce)
 
@@ -68,7 +73,7 @@ export function TrackingPage() {
 
   async function handleCreate(input: ActivityInput) {
     const created = await create(input)
-    go({ name: 'details', id: created.id }, t('tracking.announce.saved'))
+    go({ name: 'details', id: created.id }, t('tracking.announce.saved'), true)
   }
 
   const current =
@@ -156,6 +161,8 @@ export function TrackingPage() {
             onEdit={() => go({ name: 'edit', id: current.id })}
             onDelete={async () => {
               await remove(current.id)
+              setDeleted(current)
+              setRestoreError(null)
               go({ name: 'history' }, t('tracking.announce.deleted'))
             }}
           />
@@ -173,7 +180,7 @@ export function TrackingPage() {
             activity={current}
             onSave={async (input) => {
               await update(current.id, input)
-              go({ name: 'details', id: current.id }, t('tracking.announce.changesSaved'))
+              go({ name: 'details', id: current.id }, t('tracking.announce.changesSaved'), true)
             }}
             onCancel={() => go({ name: 'details', id: current.id })}
           />
@@ -234,10 +241,33 @@ export function TrackingPage() {
           {viewTitle(view)}
         </h2>
 
-        {message && (
+        {message && !deleted && (
           <p className="tracking-flash" aria-hidden="true">
             {message}
           </p>
+        )}
+
+        {deleted && (
+          <div className="tracking-flash">
+            <span>{t('tracking.announce.deleted')} </span>
+            <Button variant="secondary" disabled={restoring} onClick={async () => {
+              if (restoringRef.current) return
+              restoringRef.current = true
+              setRestoring(true)
+              setRestoreError(null)
+              try {
+                await restore(deleted)
+                setDeleted(null)
+                go({ name: 'history' }, t('tracking.restored'))
+              } catch (reason) {
+                setRestoreError(`${t('tracking.restoreFailed')} ${dataErrorText(dataErrorCode(reason))}`)
+              } finally {
+                restoringRef.current = false
+                setRestoring(false)
+              }
+            }}>{restoring ? t('actions.saving') : t('tracking.undo')}</Button>
+            {restoreError && <p role="alert">{restoreError}</p>}
+          </div>
         )}
 
         {renderView()}

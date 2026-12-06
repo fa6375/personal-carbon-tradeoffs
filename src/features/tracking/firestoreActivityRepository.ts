@@ -8,6 +8,8 @@
  */
 import {
   addDoc,
+  runTransaction,
+  Timestamp,
   collection,
   deleteDoc,
   doc,
@@ -118,6 +120,25 @@ export function createFirestoreActivityRepository(db: Firestore, uid: string): L
         await withTimeout(updateDoc(ref, { ...inputToDocument(input), updatedAt: serverTimestamp() }))
         const createdAt = toIso(existing.data().createdAt)
         return { ...input, id, createdAt, updatedAt: new Date().toISOString() }
+      } catch (reason) {
+        throw toDataError(reason)
+      }
+    },
+
+    async restore(activity) {
+      try {
+        const ref = doc(activities, activity.id)
+        await withTimeout(runTransaction(db, async (transaction) => {
+          const existing = await transaction.get(ref)
+          // A retry must not overwrite edits made after a previous restore.
+          if (existing.exists()) return
+          transaction.set(ref, {
+            ...inputToDocument(activity),
+            createdAt: Timestamp.fromDate(new Date(activity.createdAt)),
+            updatedAt: Timestamp.fromDate(new Date(activity.updatedAt)),
+          })
+        }))
+        return activity
       } catch (reason) {
         throw toDataError(reason)
       }

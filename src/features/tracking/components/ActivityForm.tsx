@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Button } from '../../../components/Button'
 import { isOffline } from '../../../hooks/useOnlineStatus'
 import { useI18n } from '../../../i18n'
@@ -43,6 +43,7 @@ type SubmitProblem = { kind: 'offline' } | { kind: 'data'; code: DataErrorCode }
  */
 export function ActivityForm({ initialValues, submitLabel, onSubmit, onCancel }: ActivityFormProps) {
   const { t } = useI18n()
+  const [baseline] = useState(initialValues)
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState<FormErrors>({})
   const [submitProblem, setSubmitProblem] = useState<SubmitProblem | null>(null)
@@ -51,6 +52,37 @@ export function ActivityForm({ initialValues, submitLabel, onSubmit, onCancel }:
   const idPrefix = useId()
   const id = (name: FieldName) => `${idPrefix}-${name}`
   const errorText = (error?: FieldError) => (error ? t(error.key, error.params) : undefined)
+
+  const dirty = JSON.stringify(values) !== JSON.stringify(baseline)
+
+  useEffect(() => {
+    if (!dirty && !saving) return
+    const hash = window.location.hash
+    const mayLeave = () => !saving && window.confirm(t('tracking.unsavedWarning'))
+    const beforeLeave = (event: Event) => {
+      if (!mayLeave()) event.preventDefault()
+    }
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    const hashChange = (event: HashChangeEvent) => {
+      if (window.location.hash === hash) return
+      if (!mayLeave()) {
+        // Run before the shell's hash router so the form stays mounted.
+        event.stopImmediatePropagation()
+        window.history.replaceState(null, '', event.oldURL)
+      }
+    }
+    window.addEventListener('tracking:beforeleave', beforeLeave)
+    window.addEventListener('beforeunload', beforeUnload)
+    window.addEventListener('hashchange', hashChange, true)
+    return () => {
+      window.removeEventListener('tracking:beforeleave', beforeLeave)
+      window.removeEventListener('beforeunload', beforeUnload)
+      window.removeEventListener('hashchange', hashChange, true)
+    }
+  }, [dirty, saving, t])
 
   function set<K extends FieldName>(name: K, value: ActivityFormValues[K]) {
     setValues((current) => ({ ...current, [name]: value }))
