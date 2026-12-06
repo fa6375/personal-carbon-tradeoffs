@@ -1,6 +1,11 @@
 /** English: Personal Carbon Tracking (Lazar Jovović). */
 export const tracking = {
   tracking: {
+    unsavedWarning: 'You have unsaved changes. Discard them and leave? Choose Cancel to stay.',
+    undo: 'Undo',
+    restored: 'Activity restored.',
+    restoreFailed: 'Could not restore the activity.',
+
     eyebrow: 'Carbon tracking',
     title: 'Personal carbon tracking',
     description: 'Record your everyday transport, food and home energy, and see where your emissions come from.',
@@ -184,6 +189,8 @@ export const tracking = {
       sharedBy: '÷ {people}',
     },
     history: {
+      exactDate: 'Exact date',
+      clearDate: 'Clear date',
       title: 'All activities',
       filtersLabel: 'Filter activities',
       search: 'Search',

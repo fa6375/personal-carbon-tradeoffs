@@ -17,6 +17,7 @@ export interface ActivityRepository {
   create(input: ActivityInput): Promise<Activity>
   update(id: string, input: ActivityInput): Promise<Activity>
   remove(id: string): Promise<void>
+  restore(activity: Activity): Promise<Activity>
 }
 
 const STORAGE_KEY = 'carbon-choices.tracking.activities.v1'
@@ -103,6 +104,11 @@ export const localActivityRepository: ActivityRepository = {
     const updated: Activity = { ...existing, ...input, updatedAt: new Date().toISOString() }
     write(activities.map((activity) => (activity.id === id ? updated : activity)))
     return updated
+  },
+  async restore(activity) {
+    await wait()
+    write([...read().filter((item) => item.id !== activity.id), activity])
+    return activity
   },
   async remove(id) {
     await wait()

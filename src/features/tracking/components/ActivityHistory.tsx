@@ -17,6 +17,7 @@ interface ActivityHistoryProps {
 export function ActivityHistory({ activities, onOpen }: ActivityHistoryProps) {
   const { t, locale } = useI18n()
   const [query, setQuery] = useState('')
+  const [date, setDate] = useState('')
   const [category, setCategory] = useState<ActivityCategory | 'all'>('all')
   const [period, setPeriod] = useState<PeriodId>('all')
   const idPrefix = useId()
@@ -26,6 +27,7 @@ export function ActivityHistory({ activities, onOpen }: ActivityHistoryProps) {
     return sortNewestFirst(activities).filter((activity) => {
       if (category !== 'all' && activity.details.category !== category) return false
       if (!inPeriod(activity, period)) return false
+      if (date && activity.date !== date) return false
       if (!needle) return true
       // Search the translated names and the English ones, so both work.
       const haystack = [
@@ -38,9 +40,9 @@ export function ActivityHistory({ activities, onOpen }: ActivityHistoryProps) {
         .toLocaleLowerCase(locale)
       return haystack.includes(needle)
     })
-  }, [activities, query, category, period, locale])
+  }, [activities, query, category, period, date, locale])
 
-  const filtered = query.trim() !== '' || category !== 'all' || period !== 'all'
+  const filtered = date !== '' || query.trim() !== '' || category !== 'all' || period !== 'all'
 
   return (
     <Panel id="tracking-history-title" title={t('tracking.history.title')}>
@@ -96,6 +98,16 @@ export function ActivityHistory({ activities, onOpen }: ActivityHistoryProps) {
             ))}
           </select>
         </div>
+        <div className="tracking-field">
+          <label htmlFor={`${idPrefix}-date`} className="tracking-field__label">
+            {t('tracking.history.exactDate')}
+          </label>
+          <input id={`${idPrefix}-date`} type="date" className="tracking-input"
+            value={date} onChange={(event) => setDate(event.target.value)} />
+          {date && <button type="button" className="tracking-link-button" onClick={() => setDate('')}>
+            {t('tracking.history.clearDate')}
+          </button>}
+        </div>
       </div>
 
       <p className="tracking-results" role="status" aria-live="polite">
@@ -111,6 +123,7 @@ export function ActivityHistory({ activities, onOpen }: ActivityHistoryProps) {
             className="tracking-link-button"
             onClick={() => {
               setQuery('')
+              setDate('')
               setCategory('all')
               setPeriod('all')
             }}
