@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { OfflineBanner } from '../components/OfflineBanner'
 import { AuthForm } from '../features/auth/AuthForm'
 import { AdjustmentDetails } from '../features/goals/components/AdjustmentDetails'
+import { BudgetAdjustmentForm } from '../features/goals/components/BudgetAdjustmentForm'
 import { GoalPlanSyncBar } from '../features/goals/components/GoalPlanSyncBar'
 import { GoalProgress } from '../features/goals/components/GoalProgress'
 import { createInitialPlan, goalPlanReducer } from '../features/goals/goalPlanReducer'
@@ -88,6 +89,13 @@ describe('empty states', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Undo this adjustment' }))
     expect(dispatch).toHaveBeenCalledWith({ type: 'undoAdjustment', id: 'ui-1' })
     expect(screen.getByText(/Adjustment undone/)).toBeTruthy()
+  })
+
+  it('names both this month’s target and the final monthly budget when adjusting (UX-07)', () => {
+    render(<BudgetAdjustmentForm plan={plan} dispatch={noop} onApplied={noop} currentMonth={plan.startMonth} />)
+    expect(screen.getByText(/Two amounts are used here/)).toBeTruthy()
+    expect(screen.getByText(/this month’s target stays at .* and your final monthly budget at/)).toBeTruthy()
+    expect(screen.queryByText(/Your total monthly budget stays/)).toBeNull()
   })
 
   it('explains that there are no budget adjustments yet', () => {

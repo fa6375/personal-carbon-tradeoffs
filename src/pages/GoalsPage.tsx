@@ -128,6 +128,7 @@ export function GoalsPage() {
                     plan={plan}
                     dispatch={dispatch}
                     onApplied={setSelectedAdjustmentId}
+                    currentMonth={currentMonth}
                   />
                   <AdjustmentDetails
                     plan={plan}
