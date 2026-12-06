@@ -6,7 +6,7 @@ import { AuthForm } from '../features/auth/AuthForm'
 import { AdjustmentDetails } from '../features/goals/components/AdjustmentDetails'
 import { GoalPlanSyncBar } from '../features/goals/components/GoalPlanSyncBar'
 import { GoalProgress } from '../features/goals/components/GoalProgress'
-import { createInitialPlan } from '../features/goals/goalPlanReducer'
+import { createInitialPlan, goalPlanReducer } from '../features/goals/goalPlanReducer'
 import type { GoalSyncState } from '../features/goals/goalPlanSync'
 import type { TrackedData } from '../features/goals/trackedEmissions'
 import { ActivityForm } from '../features/tracking/components/ActivityForm'
@@ -79,8 +79,19 @@ describe('empty states', () => {
     expect(onAdd).toHaveBeenCalled()
   })
 
+  it('offers to undo the newest budget adjustment (UX-06)', () => {
+    const adjusted = goalPlanReducer(plan, {
+      type: 'reallocate', id: 'ui-1', createdAt: '2026-12-05T10:00:00.000Z', from: 'transport', to: 'food', percentPoints: 5, reason: '',
+    })
+    const dispatch = vi.fn()
+    render(<AdjustmentDetails plan={adjusted} selectedId={null} onSelect={noop} dispatch={dispatch} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Undo this adjustment' }))
+    expect(dispatch).toHaveBeenCalledWith({ type: 'undoAdjustment', id: 'ui-1' })
+    expect(screen.getByText(/Adjustment undone/)).toBeTruthy()
+  })
+
   it('explains that there are no budget adjustments yet', () => {
-    render(<AdjustmentDetails plan={plan} selectedId={null} onSelect={noop} />)
+    render(<AdjustmentDetails plan={plan} selectedId={null} onSelect={noop} dispatch={noop} />)
     expect(screen.getByText(/No adjustments yet/)).toBeTruthy()
   })
 

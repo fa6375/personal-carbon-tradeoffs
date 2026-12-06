@@ -1,6 +1,9 @@
+import { useState, type Dispatch } from 'react'
+import { Button } from '../../../components/Button'
 import { t, useI18n } from '../../../i18n'
 import { roundKg, splitKg } from '../budget'
 import { formatDateTime, formatKg, formatPercentValue } from '../format'
+import { canUndoAdjustment, type GoalPlanAction } from '../goalPlanReducer'
 import { CATEGORIES, getCategoryLabel } from '../sampleData'
 import type { BudgetAdjustment, GoalPlan } from '../types'
 import { Panel } from './GoalsUi'
@@ -9,6 +12,7 @@ interface AdjustmentDetailsProps {
   plan: GoalPlan
   selectedId: string | null
   onSelect: (id: string) => void
+  dispatch: Dispatch<GoalPlanAction>
 }
 
 function summary(adjustment: BudgetAdjustment): string {
@@ -25,8 +29,9 @@ function summary(adjustment: BudgetAdjustment): string {
 }
 
 /** Screen 9 – Budget adjustment details. */
-export function AdjustmentDetails({ plan, selectedId, onSelect }: AdjustmentDetailsProps) {
+export function AdjustmentDetails({ plan, selectedId, onSelect, dispatch }: AdjustmentDetailsProps) {
   const { t } = useI18n()
+  const [undone, setUndone] = useState(false)
   const selected = plan.adjustments.find((adjustment) => adjustment.id === selectedId) ?? plan.adjustments[0]
 
   return (
@@ -50,14 +55,33 @@ export function AdjustmentDetails({ plan, selectedId, onSelect }: AdjustmentDeta
               </li>
             ))}
           </ul>
-          {selected && <AdjustmentDetail adjustment={selected} />}
+          {selected && (
+            <AdjustmentDetail
+              adjustment={selected}
+              canUndo={canUndoAdjustment(plan, selected.id)}
+              onUndo={() => {
+                dispatch({ type: 'undoAdjustment', id: selected.id })
+                setUndone(true)
+              }}
+            />
+          )}
         </div>
       )}
+      <p className="goals-success" role="status">
+        {undone ? t('goals.adjust.undone') : ''}
+      </p>
     </Panel>
   )
 }
 
-function AdjustmentDetail({ adjustment }: { adjustment: BudgetAdjustment }) {
+interface AdjustmentDetailProps {
+  adjustment: BudgetAdjustment
+  /** Only the newest adjustment, while the plan still has its values (UX-06). */
+  canUndo: boolean
+  onUndo: () => void
+}
+
+function AdjustmentDetail({ adjustment, canUndo, onUndo }: AdjustmentDetailProps) {
   const { t } = useI18n()
   const before = splitKg(adjustment.budgetBefore, adjustment.allocationBefore)
   const after = splitKg(adjustment.budgetAfter, adjustment.allocationAfter)
@@ -148,6 +172,17 @@ function AdjustmentDetail({ adjustment }: { adjustment: BudgetAdjustment }) {
           </tbody>
         </table>
       </div>
+
+      {canUndo && (
+        <div className="goals-undo">
+          <Button variant="secondary" aria-describedby="goals-undo-hint" onClick={onUndo}>
+            {t('goals.details.undo')}
+          </Button>
+          <p id="goals-undo-hint" className="goals-hint">
+            {t('goals.details.undoHint')}
+          </p>
+        </div>
+      )}
     </div>
   )
 }

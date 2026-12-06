@@ -283,6 +283,8 @@ export const goals: MessageShape<typeof en> = {
       },
       moved: '{percent} ({kg}) von {from} nach {to} verschoben.',
       goalChanged: 'Ziel von {before} auf {after} geändert. Ihr Monatsbudget beträgt jetzt {kg}.',
+      undo: 'Rückgängig',
+      undone: 'Anpassung rückgängig gemacht. Ihr Budget ist wieder wie vorher.',
     },
     details: {
       title: 'Details der Budgetanpassungen',
@@ -305,6 +307,8 @@ export const goals: MessageShape<typeof en> = {
       after: 'Nachher',
       changed: '(geändert)',
       total: 'Gesamt',
+      undo: 'Diese Anpassung rückgängig machen',
+      undoHint: 'Setzt Ihr Budget auf die Werte in der Spalte „Vorher“ zurück und entfernt diese Anpassung aus der Liste.',
     },
     summary: {
       title: 'Übersicht des CO₂-Budgets',
