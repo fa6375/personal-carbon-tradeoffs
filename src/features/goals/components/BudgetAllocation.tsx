@@ -27,6 +27,9 @@ export function BudgetAllocation({ plan, dispatch }: BudgetAllocationProps) {
       title={t('goals.allocation.title')}
       description={t('goals.allocation.description', { budget: formatKg(budgetKg) })}
     >
+      <p id="allocation-balance-hint" className="goals-hint goals-allocation__balance">
+        {t('goals.allocation.autoBalance')}
+      </p>
       <ul className="goals-allocation">
         {CATEGORIES.map((category) => {
           const inputId = `allocation-${category.id}`
@@ -62,7 +65,7 @@ export function BudgetAllocation({ plan, dispatch }: BudgetAllocationProps) {
                 max={100}
                 step={1}
                 value={percent}
-                aria-describedby={hintId}
+                aria-describedby={`${hintId} allocation-balance-hint`}
                 aria-valuetext={`${formatPercentValue(percent)}, ${formatKg(split[category.id])}`}
                 onChange={(event) =>
                   dispatch({ type: 'setAllocation', category: category.id, percent: Number(event.target.value) })

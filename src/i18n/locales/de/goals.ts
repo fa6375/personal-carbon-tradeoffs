@@ -172,6 +172,7 @@ export const goals: MessageShape<typeof en> = {
       remaining: '{percent} ({kg}) Ihres Budgets sind noch nicht verteilt. Erhöhen Sie eine Kategorie, bis die Summe 100 % beträgt.',
       over: 'Sie haben {total} verteilt, das sind {over} mehr als Ihr Budget. Senken Sie eine Kategorie, bis die Summe 100 % beträgt.',
       matchCurrent: 'An aktuelle Verteilung anpassen',
+      autoBalance: 'Wenn Sie einen Regler verschieben, ändern sich die anderen Kategorien mit, sodass die Summe immer bei 100 % bleibt.',
     },
     priorityScreen: {
       title: 'Prioritäten bei Abwägungen',
