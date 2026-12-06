@@ -16,11 +16,11 @@ export const goals: MessageShape<typeof en> = {
     backTo: 'Natrag: {step}',
     nextTo: 'Dalje: {step}',
     stages: {
-      setup: { label: 'Postavljanje', title: 'Postavite proračun emisija', description: 'Odlučite koliko i koliko brzo želite smanjiti emisije.' },
-      allocate: { label: 'Raspodjela', title: 'Rasporedite proračun', description: 'Podijelite proračun po kategorijama i odaberite što vam je najvažnije.' },
-      plan: { label: 'Plan', title: 'Isplanirajte mjesece', description: 'Pogledajte mjesečne ciljeve i odaberite promjene koje odgovaraju vašim prioritetima.' },
-      track: { label: 'Praćenje', title: 'Pratite i prilagodite', description: 'Provjerite kako ide ovaj mjesec i premjestite proračun gdje vam treba.' },
-      summary: { label: 'Sažetak', title: 'Vaš proračun emisija', description: 'Pregledajte cijeli plan.' },
+      setup: { label: 'Postavljanje', stepperLabel: 'Postav\u00ADljanje', title: 'Postavite proračun emisija', description: 'Odlučite koliko i koliko brzo želite smanjiti emisije.' },
+      allocate: { label: 'Raspodjela', stepperLabel: 'Raspo\u00ADdjela', title: 'Rasporedite proračun', description: 'Podijelite proračun po kategorijama i odaberite što vam je najvažnije.' },
+      plan: { label: 'Plan', stepperLabel: 'Plan', title: 'Isplanirajte mjesece', description: 'Pogledajte mjesečne ciljeve i odaberite promjene koje odgovaraju vašim prioritetima.' },
+      track: { label: 'Praćenje', stepperLabel: 'Pra\u00ADćenje', title: 'Pratite i prilagodite', description: 'Provjerite kako ide ovaj mjesec i premjestite proračun gdje vam treba.' },
+      summary: { label: 'Sažetak', stepperLabel: 'Sa\u00ADžetak', title: 'Vaš proračun emisija', description: 'Pregledajte cijeli plan.' },
     },
     sync: {
       new: 'Plan se sprema u vaš račun čim nešto promijenite.',

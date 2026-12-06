@@ -52,6 +52,15 @@
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
+/* Long words (Croatian, German) wrap at the soft hyphens in stepperLabel
+   instead of running past the button on 320 px screens (UX-08). */
+.goals-stepper__label {
+  max-width: 100%;
+  text-align: center;
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 640px) {
   .goals-stepper__list {
     gap: var(--space-2);

@@ -152,3 +152,16 @@ describe('formatting with Intl', () => {
     expect(nbsp(de.minutes(45))).toBe('45 Min.')
   })
 })
+
+describe('Goals step bar labels (UX-08)', () => {
+  const stages = ['setup', 'allocate', 'plan', 'track', 'summary'] as const
+  for (const locale of ['en', 'hr', 'de'] as Locale[]) {
+    it(`${locale}: the step bar label is the step name with optional soft hyphens only`, () => {
+      for (const stage of stages) {
+        const label = translate(locale, `goals.stages.${stage}.label`)
+        const stepperLabel = translate(locale, `goals.stages.${stage}.stepperLabel`)
+        expect(stepperLabel.replace(/­/g, '')).toBe(label)
+      }
+    })
+  }
+})

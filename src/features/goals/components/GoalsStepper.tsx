@@ -27,9 +27,9 @@ export function GoalsStepper({ stages, current, onSelect }: GoalsStepperProps) {
                 <span className="goals-stepper__number" aria-hidden="true">
                   {index + 1}
                 </span>
-                <span>
+                <span className="goals-stepper__label">
                   <span className="visually-hidden">{t('goals.stepPrefix', { number: index + 1 })}</span>
-                  {stage.label}
+                  {stage.stepperLabel}
                 </span>
               </button>
             </li>
